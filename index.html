@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="基于 HTML、CSS 和 JavaScript 实现的响应式交互式餐厅菜单" />
+  <title>食光餐厅｜交互式菜单</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">食</span>
+        <span>
+          <strong>食光餐厅</strong>
+          <small>Fresh · Warm · Delicious</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#menu">菜单</a>
+        <a href="#about">特色</a>
+        <button id="cartJumpBtn" class="cart-jump" type="button">
+          购物车 <span id="headerCartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">今日推荐 · 新鲜现做</span>
+          <h1>一份会“互动”的<br />餐厅菜单</h1>
+          <p>
+            按分类浏览菜品，加入购物车后系统会自动计算数量与价格，
+            最后通过订单表单完成模拟提交。
+          </p>
+          <a class="primary-btn" href="#menu">开始点餐</a>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-badge">Chef's Choice</div>
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+            alt="餐厅推荐菜"
+            onerror="this.src='assets/images/recommend.svg'"
+          />
+          <div class="hero-card-info">
+            <strong>香煎牛排时蔬</strong>
+            <span>¥68</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="features">
+      <div class="container feature-grid">
+        <article>
+          <span>01</span>
+          <h2>分类清晰</h2>
+          <p>主食、热菜、小吃、饮品和甜点一键筛选。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>实时计算</h2>
+          <p>购物车数量、单项小计与总价同步更新。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>响应式布局</h2>
+          <p>自动适配电脑、平板与手机端页面宽度。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MENU</span>
+            <h2>精选菜单</h2>
+          </div>
+          <p>点击分类筛选菜品，悬停卡片可查看动画效果。</p>
+        </div>
+
+        <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="菜品分类"></div>
+
+        <div class="content-layout">
+          <div>
+            <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+            <p id="emptyTip" class="empty-tip" hidden>当前分类暂无菜品。</p>
+          </div>
+
+          <aside id="cartPanel" class="cart-panel" aria-label="购物车">
+            <div class="cart-title-row">
+              <div>
+                <span class="eyebrow">YOUR CART</span>
+                <h2>购物车</h2>
+              </div>
+              <span id="cartCountBadge" class="count-badge">0 件</span>
+            </div>
+
+            <div id="cartList" class="cart-list"></div>
+            <div id="cartEmpty" class="cart-empty">
+              <span>🛒</span>
+              <p>购物车还是空的</p>
+              <small>从左侧选择喜欢的菜品吧</small>
+            </div>
+
+            <div class="cart-summary">
+              <div><span>菜品数量</span><strong id="totalQuantity">0</strong></div>
+              <div class="total-row"><span>合计</span><strong id="totalPrice">¥0.00</strong></div>
+              <button id="checkoutBtn" class="checkout-btn" type="button" disabled>
+                去结算
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>《Web 程序设计》期末大作业 · 交互式餐厅菜单</p>
+      <p>HTML5 + CSS3 + JavaScript + localStorage</p>
+    </div>
+  </footer>
+
+  <div id="orderModal" class="modal" hidden>
+    <div class="modal-mask" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="关闭弹窗" data-close-modal>×</button>
+      <span class="eyebrow">ORDER FORM</span>
+      <h2 id="modalTitle">确认订单</h2>
+      <p class="modal-desc">请填写基本信息，提交后将生成模拟订单。</p>
+
+      <div id="orderPreview" class="order-preview"></div>
+
+      <form id="orderForm" novalidate>
+        <div class="form-grid">
+          <label>
+            联系人
+            <input id="customerName" name="customerName" type="text" maxlength="20" placeholder="请输入姓名" required />
+            <small class="error-message"></small>
+          </label>
+          <label>
+            手机号
+            <input id="customerPhone" name="customerPhone" type="tel" maxlength="11" placeholder="11 位手机号" required />
+            <small class="error-message"></small>
+          </label>
+          <label>
+            桌号
+            <input id="tableNumber" name="tableNumber" type="text" maxlength="10" placeholder="如 A08" required />
+            <small class="error-message"></small>
+          </label>
+          <label>
+            就餐方式
+            <select id="diningType" name="diningType">
+              <option value="堂食">堂食</option>
+              <option value="打包">打包</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full-field">
+          备注
+          <textarea id="orderNote" name="orderNote" rows="3" maxlength="100" placeholder="口味、忌口等（选填）"></textarea>
+        </label>
+
+        <button class="submit-order-btn" type="submit">提交模拟订单</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
